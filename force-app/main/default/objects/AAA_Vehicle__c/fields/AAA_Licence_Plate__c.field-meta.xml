@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AAA_Licence_Plate__c</fullName>
+    <description>Licence plate, stored in upper case with spaces trimmed.</description>
+    <externalId>false</externalId>
+    <label>Licence Plate</label>
+    <length>15</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

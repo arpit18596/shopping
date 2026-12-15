@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>AAA_Membership__c</object>
+        <objectField>AAA_Primary_Member__c</objectField>
+        <userField>Account</userField>
+    </accessMappings>
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>Case</object>
+        <objectField>Account</objectField>
+        <userField>Account</userField>
+    </accessMappings>
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>AAA_Vehicle__c</object>
+        <objectField>AAA_Member__c</objectField>
+        <userField>Account</userField>
+    </accessMappings>
+    <description>AAA members read their own memberships, roadside requests and saved vehicles.</description>
+    <name>AAA Member Sharing Set</name>
+    <profiles>aaa member</profiles>
+</SharingSet>
