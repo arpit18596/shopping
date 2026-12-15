@@ -1,0 +1,49 @@
+{
+  "activeBrandingSetId" : "a6bd3699-021f-4062-b878-74862b68ad85",
+  "customCSS" : "",
+  "developerName" : "starter",
+  "id" : "5e1469c8-f44b-47e1-a471-66ff060b935a",
+  "label" : "Build Your Own",
+  "layouts" : {
+    "Inner" : "60c14155-aaf3-4286-80f0-e991b812e72e",
+    "Login" : "ab99eb5a-fa6b-4428-b046-3dad0534603c",
+    "ServiceNotAvailable" : "28fdb1a6-9dbb-4ffe-8d9e-47f611dc2297"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "c:aaaThemeShell",
+    "id" : "ab99eb5a-fa6b-4428-b046-3dad0534603c",
+    "label" : "Login",
+    "type" : "view"
+  }, {
+    "componentAttributes" : { },
+    "componentName" : "c:aaaThemeShell",
+    "id" : "60c14155-aaf3-4286-80f0-e991b812e72e",
+    "label" : "Default",
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "28fdb1a6-9dbb-4ffe-8d9e-47f611dc2297",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "2815d5b2-cf2b-461c-915e-02528ace7e70",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "b9f618c4-7446-4be2-8591-0ac966b2420d",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

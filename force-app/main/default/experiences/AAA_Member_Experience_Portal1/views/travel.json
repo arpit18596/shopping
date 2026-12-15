@@ -1,0 +1,59 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "342d32c5-2781-4659-8bb3-17b04f1f7237",
+  "label" : "Travel",
+  "regions" : [ {
+    "id" : "839dd3b2-70e5-42df-8c0f-af8c87d15c6f",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "travel",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "9414ad25-fa8b-4fb7-8392-07550fe41951",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style='max-width:960px;margin:40px auto;padding:32px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(16,36,80,.08);font-family:Segoe UI,Arial,sans-serif'><p style='font-size:13px;letter-spacing:2px;color:#e31837;font-weight:600'>COMING NEXT · Backlog</p><h2 style='font-size:28px;margin:8px 0;color:#0b3a7e'>Travel</h2><p style='font-size:16px;color:#566178'>Trip planning and travel bookings for members.</p></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "102a74f4-2253-48b8-8b99-995aa2983830",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "479fe2d3-27ef-47f2-92de-556084cc8ce8",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "575ebef9-e503-42c1-a881-0267b658a3b2",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Travel"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "14042b8e-cdd6-40b6-a145-a47b4e9901cc",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e1c42ef3-c30b-4d07-b66d-8a8c4b439409",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-travel"
+}

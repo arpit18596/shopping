@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "ab088532-5a11-4a2c-8dd5-5ed3ed210ac8",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "servicedocument",
+  "id" : "74314b64-7d08-4d03-93f8-f26727b991be",
+  "label" : "Service Document",
+  "pageAccess" : "UseParent",
+  "routeType" : "ServiceDocument",
+  "type" : "route",
+  "urlPrefix" : "serviceDocument"
+}

@@ -1,0 +1,57 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "288959ba-7466-4c71-b4b8-a5cb201aa0b4",
+  "label" : "Check Email",
+  "regions" : [ {
+    "id" : "a29842b6-4220-437b-ab33-3812f96aac42",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "home",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "cb6a5021-b67a-4546-949a-29ff9c514509",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:aaaCheckEmail",
+      "id" : "6d339395-6bc7-4d94-b117-47511d8ca07c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4f5882fe-539a-4e1c-bf01-f86fde3c2a9f",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "987214c8-575a-41b1-85b9-075fe5454e5a",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Check Email"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "8c6c8b10-4bb6-4d0e-baed-d737ab15e684",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "da322eb4-7a5f-4bb5-9040-f703d2c45595",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-check-email"
+}

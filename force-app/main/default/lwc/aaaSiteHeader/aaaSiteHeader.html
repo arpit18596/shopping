@@ -1,0 +1,32 @@
+<template>
+    <header class="header" role="banner">
+        <div class="brand">
+            <span class="aaa-logo" aria-hidden="true">AAA</span>
+            <div class="brand-text">
+                <span class="brand-title">{title}</span>
+                <span class="brand-subtitle">{subtitle}</span>
+            </div>
+        </div>
+        <template lwc:if={isGuest}>
+            <div class="guest-actions">
+                <button class="aaa-btn aaa-btn-outline" onclick={handleSignIn}>Sign in</button>
+                <button class="aaa-btn aaa-btn-primary" onclick={handleRegister}>Register</button>
+            </div>
+        </template>
+        <template lwc:else>
+            <nav class="nav" aria-label="Member portal">
+                <template for:each={navItems} for:item="item">
+                    <a key={item.key} href="#" class={item.cssClass} data-page={item.page}
+                        aria-current={item.ariaCurrent} onclick={handleNav}>{item.label}</a>
+                </template>
+            </nav>
+            <div class="user">
+                <div class="user-text">
+                    <span class="user-greeting">{greeting}</span>
+                    <span class="user-tier">{tierText}</span>
+                </div>
+                <span class="avatar" aria-hidden="true">{avatarText}</span>
+            </div>
+        </template>
+    </header>
+</template>

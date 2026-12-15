@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>AAA portal header with logo, navigation and member greeting.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>AAA Site Header</masterLabel>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="title" type="String" label="Title" description="Brand title shown next to the logo." default="Member Portal"/>
+            <property name="subtitle" type="String" label="Subtitle" description="Small text under the title." default="AAA Member Experience Portal"/>
+            <property name="activeItem" type="String" label="Active Item" description="Key of the highlighted nav item (home, card, roadside, insurance, discounts, travel)." default="home"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

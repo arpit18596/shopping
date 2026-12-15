@@ -1,0 +1,59 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "8d27b77f-6b42-4946-a67c-b55c4ca6a2d5",
+  "label" : "Roadside Help",
+  "regions" : [ {
+    "id" : "e47837cf-d739-4628-8c95-95591cc2af00",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "roadside",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "ea2e7975-0a16-4f25-886e-4b1dabe674c3",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "renewUrl" : "https://www.aaa.com/renew"
+      },
+      "componentName" : "c:aaaRoadsideRequest",
+      "id" : "3f6c2a1e-8b4d-4c7a-9e21-5d0b7a6f4c93",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5d77fb4b-0339-4c42-854c-efc0cca7355f",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "597896ab-0c71-492d-9f25-9e291008f2a7",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Roadside Help"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "14d63a62-270a-44fa-b941-37a54364c0ef",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bd2360e8-7c2d-48f4-912b-a9d8a9da2c3e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-roadside-help"
+}

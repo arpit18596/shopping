@@ -1,0 +1,49 @@
+{
+  "appPageId" : "18754eaa-e598-46cf-a5f9-2a7fe91b5a6d",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "977e38fb-0716-476e-9003-4e1583c46747",
+  "label" : "Register",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "home",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "012bad89-8856-4367-b739-e3e371f440eb",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:aaaRegister",
+      "id" : "4cca5fa5-c035-4871-bede-5d22709f0534",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "09b62141-0801-40e2-b23b-b765cff92d2f",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Register"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "aa7f6047-a1f0-493c-9287-b392676b2e20",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d2a39e3b-de37-4445-91b4-fa6cd01977f7",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "self-register"
+}

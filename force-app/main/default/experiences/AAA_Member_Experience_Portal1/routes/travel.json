@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "342d32c5-2781-4659-8bb3-17b04f1f7237",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "Travel",
+  "id" : "0e6e5a80-a1ee-43df-9624-50d0481bd1ce",
+  "label" : "Travel",
+  "pageAccess" : "RequiresLogin",
+  "routeType" : "custom-travel",
+  "type" : "route",
+  "urlPrefix" : "travel"
+}

@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "5487cd6e-1bce-45af-85f1-b037458d3ab1",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "My_Requests",
+  "id" : "0a771551-2aec-4f04-b59a-9fb72c24a771",
+  "label" : "My Requests",
+  "pageAccess" : "RequiresLogin",
+  "routeType" : "custom-my-requests",
+  "type" : "route",
+  "urlPrefix" : "my-requests"
+}
