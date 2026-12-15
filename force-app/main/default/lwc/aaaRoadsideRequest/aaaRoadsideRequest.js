@@ -15,11 +15,12 @@ const STEPS = ['Submitted', 'Assigned', 'En Route', 'Completed'];
 const NEW_VEHICLE = '__new__';
 const DEFAULT_RENEW_URL = 'https://www.aaa.com/renew';
 const NEW_VEHICLE_FIELDS = ['year', 'make', 'model', 'colour', 'plate'];
+const NO_MEMBER = 'NO_MEMBER';
 
 export default class AaaRoadsideRequest extends NavigationMixin(LightningElement) {
     @api renewUrl = DEFAULT_RENEW_URL;
 
-    mode = 'loading'; // loading | form | confirmation | tracker | error
+    mode = 'loading'; // loading | form | confirmation | tracker | error | noMember
     context;
     loadError;
     pageState = {};
@@ -91,6 +92,10 @@ export default class AaaRoadsideRequest extends NavigationMixin(LightningElement
             this.applyQuickStart();
             this.mode = 'form';
         } catch (e) {
+            if (e && e.body && e.body.message === NO_MEMBER) {
+                this.mode = 'noMember';
+                return;
+            }
             this.loadError = this.messageOf(e, 'We could not load the roadside form. Please try again.');
             this.mode = 'error';
         }
@@ -137,6 +142,9 @@ export default class AaaRoadsideRequest extends NavigationMixin(LightningElement
     }
     get isError() {
         return this.mode === 'error';
+    }
+    get isNoMember() {
+        return this.mode === 'noMember';
     }
 
     get isActive() {

@@ -10,6 +10,14 @@ public with sharing class AAA_RoadsideRequestController {
         refuseGuests();
         try {
             return AAA_RoadsideRequestService.getFormContext();
+        } catch (AAA_RoadsideRequestService.RoadsideException e) {
+            if (e.code == AAA_RoadsideRequestService.CODE_NO_MEMBER) {
+                AuraHandledException noMember = new AuraHandledException(AAA_RoadsideRequestService.CODE_NO_MEMBER);
+                noMember.setMessage(AAA_RoadsideRequestService.CODE_NO_MEMBER);
+                throw noMember;
+            }
+            System.debug(LoggingLevel.WARN, 'AAA roadside form context failed: ' + e.getTypeName());
+            throw new AuraHandledException('We could not load the roadside form. Please try again.');
         } catch (Exception e) {
             System.debug(LoggingLevel.WARN, 'AAA roadside form context failed: ' + e.getTypeName());
             throw new AuraHandledException('We could not load the roadside form. Please try again.');

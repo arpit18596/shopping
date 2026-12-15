@@ -310,7 +310,8 @@ private class AAA_RoadsideRequestServiceTest {
             AAA_RoadsideRequestController.getFormContext();
             Assert.fail('Expected an error without a member');
         } catch (AuraHandledException e) {
-            Assert.isNotNull(e.getMessage());
+            Assert.areEqual(AAA_RoadsideRequestService.CODE_NO_MEMBER, e.getMessage(),
+                'A user without a member record gets the NO_MEMBER code, not the generic error');
         }
         AAA_RoadsideRequestService.contextOverride = null;
         try {
@@ -318,6 +319,7 @@ private class AAA_RoadsideRequestServiceTest {
             Assert.fail('Internal user has no member context');
         } catch (AAA_RoadsideRequestService.RoadsideException e) {
             Assert.isTrue(e.getMessage().contains('No member'));
+            Assert.areEqual(AAA_RoadsideRequestService.CODE_NO_MEMBER, e.code);
         }
         Assert.areEqual(AAA_PortalResponse.CODE_VALIDATION, AAA_RoadsideRequestController.submitRequest('{not json').code);
     }

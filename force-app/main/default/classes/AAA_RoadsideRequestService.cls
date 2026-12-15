@@ -92,7 +92,17 @@ public with sharing class AAA_RoadsideRequestService {
         @AuraEnabled public Datetime submittedDate;
     }
 
-    public class RoadsideException extends Exception {}
+    /** Raised when the running user has no linked member Contact/Person Account (e.g. an internal admin). */
+    public static final String CODE_NO_MEMBER = 'NO_MEMBER';
+
+    public class RoadsideException extends Exception {
+        public String code;
+
+        public RoadsideException(String code, String message) {
+            this(message);
+            this.code = code;
+        }
+    }
 
     // ---------------------------------------------------------------- Form context
 
@@ -446,7 +456,7 @@ public with sharing class AAA_RoadsideRequestService {
     private static MemberContext requireContext() {
         MemberContext ctx = resolveContext();
         if (ctx == null || ctx.accountId == null) {
-            throw new RoadsideException('No member is associated with this user.');
+            throw new RoadsideException(CODE_NO_MEMBER, 'No member is associated with this user.');
         }
         return ctx;
     }

@@ -17,6 +17,14 @@
     border-radius: 8px;
     font-size: 0.875rem;
 }
+.aaa-info {
+    background: #EEF3FB;
+    color: var(--aaa-color-brand-navy);
+    border-left: 4px solid var(--aaa-color-brand-navy);
+    border-radius: 8px;
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+}
 .section { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .label { font-size: 0.8125rem; color: var(--aaa-color-text-muted); margin-bottom: 0.25rem; }
 .req { color: var(--aaa-color-brand-red); text-decoration: none; border: 0; }

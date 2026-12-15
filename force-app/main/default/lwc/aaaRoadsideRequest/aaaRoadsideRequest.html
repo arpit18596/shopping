@@ -6,6 +6,14 @@
             </div>
         </template>
 
+        <template lwc:elseif={isNoMember}>
+            <div class="aaa-card">
+                <div class="aaa-info" role="status">
+                    Roadside requests can only be made by AAA members. Sign in with your member account to request help.
+                </div>
+            </div>
+        </template>
+
         <template lwc:elseif={isError}>
             <div class="aaa-card">
                 <div class="aaa-error" role="alert">{loadError}</div>
