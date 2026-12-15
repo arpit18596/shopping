@@ -16,7 +16,7 @@
         <template lwc:else>
             <nav class="nav" aria-label="Member portal">
                 <template for:each={navItems} for:item="item">
-                    <a key={item.key} href="#" class={item.cssClass} data-page={item.page}
+                    <a key={item.key} href={item.href} class={item.cssClass} data-page={item.page} data-url={item.url}
                         aria-current={item.ariaCurrent} onclick={handleNav}>{item.label}</a>
                 </template>
             </nav>

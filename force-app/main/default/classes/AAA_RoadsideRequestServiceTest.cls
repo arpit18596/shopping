@@ -1,9 +1,27 @@
 @isTest
 private class AAA_RoadsideRequestServiceTest {
 
+    private static final String AGENT_USERNAME_PREFIX = 'aaa.roadside.agent';
+
     @testSetup
     static void setup() {
+        // Setup-object DML (User, PermissionSetAssignment) runs in its own context to avoid MIXED_DML_OPERATION.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            User u = new User(
+                Alias = 'aaarsa', Email = 'aaa.roadside@example.com', EmailEncodingKey = 'UTF-8',
+                LastName = 'Roadside', LanguageLocaleKey = 'en_US', LocaleSidKey = 'en_US',
+                ProfileId = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1].Id,
+                TimeZoneSidKey = 'America/Los_Angeles',
+                Username = AGENT_USERNAME_PREFIX + '.' + DateTime.now().getTime() + '@example.com.test'
+            );
+            insert u;
+            insert new PermissionSetAssignment(
+                AssigneeId = u.Id,
+                PermissionSetId = [SELECT Id FROM PermissionSet WHERE Name = 'AAA_Membership_Admin' LIMIT 1].Id
+            );
+        }
         User owner = AAA_TestDataFactory.createRoleOwner();
+        AAA_TestDataFactory.disableDemoCaseAutomation();
         AAA_Regional_Club__c club = AAA_TestDataFactory.createClub('AAA Northern California', 'NCA');
         Account member = AAA_TestDataFactory.createPersonAccount('Jordan', 'Miller', '94105', owner.Id);
         AAA_TestDataFactory.createMembership(member.Id, '4382120045778', 'Active', club.Id);
@@ -19,21 +37,9 @@ private class AAA_RoadsideRequestServiceTest {
         };
     }
 
-    /** Internal user with the feature's field grants, so user-mode SOQL/DML are exercised. */
+    /** Internal user with the feature's field grants (created in @testSetup), so user-mode SOQL/DML are exercised. */
     private static User agentUser() {
-        User u = new User(
-            Alias = 'aaarsa', Email = 'aaa.roadside@example.com', EmailEncodingKey = 'UTF-8',
-            LastName = 'Roadside', LanguageLocaleKey = 'en_US', LocaleSidKey = 'en_US',
-            ProfileId = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1].Id,
-            TimeZoneSidKey = 'America/Los_Angeles',
-            Username = 'aaa.roadside.' + DateTime.now().getTime() + '@example.com.test'
-        );
-        insert u;
-        insert new PermissionSetAssignment(
-            AssigneeId = u.Id,
-            PermissionSetId = [SELECT Id FROM PermissionSet WHERE Name = 'AAA_Membership_Admin' LIMIT 1].Id
-        );
-        return u;
+        return [SELECT Id FROM User WHERE Username LIKE 'aaa.roadside.agent%' LIMIT 1];
     }
 
     private static Id useMember(String lastName) {
@@ -120,12 +126,13 @@ private class AAA_RoadsideRequestServiceTest {
     @isTest
     static void zeroCallsLeftFlagsChargesButStillSubmits() {
         Id accountId = useMember('Miller');
+        User agent = agentUser();
         AAA_Membership__c m = [SELECT Id FROM AAA_Membership__c WHERE AAA_Primary_Member__c = :accountId LIMIT 1];
         m.AAA_Free_Calls_Used__c = 4;
         update m;
         AAA_PortalResponse res;
         AAA_RoadsideRequestService.FormContextDTO ctx;
-        System.runAs(agentUser()) {
+        System.runAs(agent) {
             Test.startTest();
             ctx = AAA_RoadsideRequestService.getFormContext();
             res = AAA_RoadsideRequestService.submitRequest(savedVehicleRequest('Tow'), null);
@@ -247,6 +254,8 @@ private class AAA_RoadsideRequestServiceTest {
         System.runAs(u) {
             res = AAA_RoadsideRequestService.submitRequest(savedVehicleRequest('Battery'), 'Portal');
         }
+        Assert.isTrue(res.success, 'Submit must succeed before tracking: ' + res.message);
+        Assert.isNotNull(res.payload, 'Submit payload missing: ' + res.message);
         Id caseId = (Id) ((Map<String, Object>) JSON.deserializeUntyped(res.payload)).get('caseId');
         update new Case(Id = caseId, Status = 'En Route', AAA_Technician_Name__c = 'Sam', AAA_ETA_Minutes__c = 18);
         System.runAs(u) {

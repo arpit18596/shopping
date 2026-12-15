@@ -31,6 +31,7 @@ public with sharing class AAA_MemberDashboardService {
         @AuraEnabled public Date since;
         @AuraEnabled public Date expiry;
         @AuraEnabled public Boolean isActive;
+        @AuraEnabled public List<String> qr = new List<String>();
     }
 
     public class FreeCallsDTO {
@@ -91,7 +92,9 @@ public with sharing class AAA_MemberDashboardService {
         dto.clubName = String.isBlank(ctx.clubName) ? DEFAULT_CLUB : ctx.clubName;
 
         try {
-            applyMembership(dto, AAA_MembershipSelector.getLatestForAccount(ctx.accountId));
+            AAA_Membership__c m = AAA_MembershipSelector.getLatestForAccount(ctx.accountId);
+            applyMembership(dto, m);
+            applyHousehold(dto, m, ctx.accountId);
         } catch (Exception e) {
             System.debug(LoggingLevel.WARN, 'AAA dashboard membership section failed: ' + e.getTypeName());
         }
@@ -140,6 +143,13 @@ public with sharing class AAA_MemberDashboardService {
         md.since = m.AAA_Member_Since__c;
         md.expiry = m.AAA_Expiry_Date__c;
         md.isActive = m.AAA_Status__c == 'Active';
+        try {
+            if (String.isNotBlank(m.AAA_Membership_Number__c) && m.AAA_Membership_Number__c.isNumeric()) {
+                md.qr = AAA_QrCodeEncoder.encode(m.AAA_Membership_Number__c);
+            }
+        } catch (Exception e) {
+            System.debug(LoggingLevel.WARN, 'AAA dashboard QR failed: ' + e.getTypeName());
+        }
         dto.membership = md;
 
         FreeCallsDTO fc = new FreeCallsDTO();
@@ -148,6 +158,27 @@ public with sharing class AAA_MemberDashboardService {
         fc.label = fc.remaining + ' of ' + fc.allowed + ' left';
         dto.freeCalls = fc;
         dto.towMiles = m.AAA_Tow_Miles_Covered__c == null ? 0 : m.AAA_Tow_Miles_Covered__c.intValue();
+    }
+
+    /** Other active household members on the membership (HFS1-222 AC9); degrades to empty. */
+    @TestVisible
+    private static void applyHousehold(DashboardDTO dto, AAA_Membership__c m, Id accountId) {
+        if (m == null) {
+            return;
+        }
+        try {
+            for (AAA_Membership_Member__c hm : AAA_MembershipMemberSelector.getActiveForMembership(m.Id)) {
+                if (AAA_MyCardService.isSelf(hm, accountId, m.AAA_Membership_Number__c)) {
+                    continue;
+                }
+                HouseholdDTO h = new HouseholdDTO();
+                h.name = hm.AAA_Member_Name__c;
+                h.membershipNumber = hm.AAA_Member_Number__c;
+                dto.household.add(h);
+            }
+        } catch (Exception e) {
+            System.debug(LoggingLevel.WARN, 'AAA dashboard household section failed: ' + e.getTypeName());
+        }
     }
 
     @TestVisible

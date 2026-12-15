@@ -3,7 +3,22 @@ private class AAA_MemberDashboardServiceTest {
 
     @testSetup
     static void setup() {
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            User u = new User(
+                Alias = 'aaadsh', Email = 'aaa.dash@example.com', EmailEncodingKey = 'UTF-8',
+                LastName = 'Dash', LanguageLocaleKey = 'en_US', LocaleSidKey = 'en_US',
+                ProfileId = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1].Id,
+                TimeZoneSidKey = 'America/Los_Angeles',
+                Username = 'aaa.dash.agent.' + DateTime.now().getTime() + '@example.com.test'
+            );
+            insert u;
+            insert new PermissionSetAssignment(
+                AssigneeId = u.Id,
+                PermissionSetId = [SELECT Id FROM PermissionSet WHERE Name = 'AAA_Membership_Admin' LIMIT 1].Id
+            );
+        }
         User owner = AAA_TestDataFactory.createRoleOwner();
+        AAA_TestDataFactory.disableDemoCaseAutomation();
         AAA_Regional_Club__c nca = AAA_TestDataFactory.createClub('AAA Northern California', 'NCA');
         Account member = AAA_TestDataFactory.createPersonAccount('Jordan', 'Miller', '94105', owner.Id);
         AAA_TestDataFactory.createMembership(member.Id, '4382120045778', 'Active', nca.Id);
@@ -101,20 +116,9 @@ private class AAA_MemberDashboardServiceTest {
     @isTest
     static void dashboardListsSavedVehicles() {
         Account a = [SELECT Id FROM Account WHERE LastName = 'Miller' LIMIT 1];
+        User u = [SELECT Id FROM User WHERE Username LIKE 'aaa.dash.agent%' LIMIT 1];
         insert new AAA_Vehicle__c(Name = '2021 Toyota RAV4', AAA_Member__c = a.Id, AAA_Year__c = '2021',
             AAA_Make__c = 'Toyota', AAA_Model__c = 'RAV4', AAA_Colour__c = 'Blue', AAA_Licence_Plate__c = '7KDL294');
-        User u = new User(
-            Alias = 'aaadsh', Email = 'aaa.dash@example.com', EmailEncodingKey = 'UTF-8',
-            LastName = 'Dash', LanguageLocaleKey = 'en_US', LocaleSidKey = 'en_US',
-            ProfileId = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1].Id,
-            TimeZoneSidKey = 'America/Los_Angeles',
-            Username = 'aaa.dash.' + DateTime.now().getTime() + '@example.com.test'
-        );
-        insert u;
-        insert new PermissionSetAssignment(
-            AssigneeId = u.Id,
-            PermissionSetId = [SELECT Id FROM PermissionSet WHERE Name = 'AAA_Membership_Admin' LIMIT 1].Id
-        );
         useMember('Miller', 'AAA Northern California');
         System.runAs(u) {
             Test.startTest();
@@ -136,5 +140,26 @@ private class AAA_MemberDashboardServiceTest {
         AAA_MemberDashboardService.DashboardDTO dto = new AAA_MemberDashboardService.DashboardDTO();
         AAA_MemberDashboardService.applyMembership(dto, null);
         Assert.isNull(dto.membership);
+        AAA_MemberDashboardService.applyHousehold(dto, null, a.Id);
+        Assert.isTrue(dto.household.isEmpty());
+    }
+
+    @isTest
+    static void membershipCarriesQrAndHouseholdExcludesSelf() {
+        Account a = [SELECT Id FROM Account WHERE LastName = 'Miller' LIMIT 1];
+        AAA_Membership__c m = [SELECT Id FROM AAA_Membership__c WHERE AAA_Primary_Member__c = :a.Id LIMIT 1];
+        insert new List<AAA_Membership_Member__c>{
+            new AAA_Membership_Member__c(AAA_Membership__c = m.Id, AAA_Member__c = a.Id, AAA_Member_Number__c = '4382120045778',
+                AAA_Relationship__c = 'Primary', AAA_Active__c = true),
+            new AAA_Membership_Member__c(AAA_Membership__c = m.Id, AAA_Member_Number__c = '4382120045779',
+                AAA_Relationship__c = 'Child', AAA_Active__c = true)
+        };
+        useMember('Miller', 'AAA Northern California');
+        Test.startTest();
+        AAA_MemberDashboardService.DashboardDTO dto = AAA_MemberDashboardService.build();
+        Test.stopTest();
+        Assert.isFalse(dto.membership.qr.isEmpty(), 'HFS1-222 QR kept');
+        Assert.areEqual(1, dto.household.size(), 'HFS1-222 household excludes the member');
+        Assert.areEqual('4382120045779', dto.household[0].membershipNumber);
     }
 }

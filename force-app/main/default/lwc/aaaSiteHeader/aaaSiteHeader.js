@@ -1,5 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import basePath from '@salesforce/community/basePath';
 import isGuest from '@salesforce/user/isGuest';
 import USER_ID from '@salesforce/user/Id';
 import getDashboard from '@salesforce/apex/AAA_MemberDashboardController.getDashboard';
@@ -7,7 +8,7 @@ import getDashboard from '@salesforce/apex/AAA_MemberDashboardController.getDash
 const NAV = [
     { key: 'home', label: 'Home', page: 'Home' },
     { key: 'card', label: 'My Card', page: 'My_Card__c' },
-    { key: 'roadside', label: 'Get Roadside Help', page: 'Roadside_Help__c' },
+    { key: 'roadside', label: 'Get Roadside Help', page: 'Roadside_Help__c', url: '/roadside-help' },
     { key: 'insurance', label: 'Insurance', page: 'Insurance_Quote__c' },
     { key: 'discounts', label: 'Discounts', page: 'Discounts__c' },
     { key: 'travel', label: 'Travel', page: 'Travel__c' }
@@ -48,6 +49,7 @@ export default class AaaSiteHeader extends NavigationMixin(LightningElement) {
     get navItems() {
         return NAV.map((item) => ({
             ...item,
+            href: item.url ? basePath + item.url : '#',
             cssClass: item.key === this.activeItem ? 'nav-link nav-link-active' : 'nav-link',
             ariaCurrent: item.key === this.activeItem ? 'page' : 'false'
         }));
@@ -69,7 +71,12 @@ export default class AaaSiteHeader extends NavigationMixin(LightningElement) {
 
     handleNav(event) {
         event.preventDefault();
-        const page = event.currentTarget.dataset.page;
+        const { page, url } = event.currentTarget.dataset;
+        if (url) {
+            // Address-based link: the named-page reference falls back to the site root for this page.
+            this[NavigationMixin.Navigate]({ type: 'standard__webPage', attributes: { url: basePath + url } });
+            return;
+        }
         this.navigate(page);
     }
 
