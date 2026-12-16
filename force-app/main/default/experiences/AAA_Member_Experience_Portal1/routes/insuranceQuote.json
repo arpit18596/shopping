@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "f54e967e-69b0-4f9e-8a5d-846d211c7823",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "Insurance_Quote",
+  "id" : "ca22b5a5-0772-4998-bfaa-85b207ddd014",
+  "label" : "Insurance Quote",
+  "pageAccess" : "RequiresLogin",
+  "routeType" : "custom-insurance-quote",
+  "type" : "route",
+  "urlPrefix" : "insurance-quote"
+}

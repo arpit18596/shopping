@@ -1,0 +1,56 @@
+{
+  "appPageId" : "18754eaa-e598-46cf-a5f9-2a7fe91b5a6d",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "2f57ad04-98e5-423f-8902-03a9d4bede1f",
+  "label" : "Login",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "home",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "08e14aa4-d8b2-49b3-b346-9091e8af4651",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:aaaGuestHome",
+      "id" : "e47ffdea-650e-4957-9089-c3df113dc4e7",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:aaaSignIn",
+      "id" : "733c1d30-eb1e-4081-bbe0-dea404390117",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "36ddcb05-e31a-45c3-ac61-115ca9e90251",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "5ef2cf77-d829-4138-8980-4cd19ab0b2c2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ea2926e1-6629-45a9-b0e0-0f4ed7a52e4b",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "login-home"
+}

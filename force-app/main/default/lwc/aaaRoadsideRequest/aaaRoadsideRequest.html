@@ -1,0 +1,208 @@
+<template>
+    <div class="page">
+        <template lwc:if={isLoading}>
+            <div class="aaa-card loading">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={isNoMember}>
+            <div class="aaa-card">
+                <div class="aaa-info" role="status">
+                    Roadside requests can only be made by AAA members. Sign in with your member account to request help.
+                </div>
+            </div>
+        </template>
+
+        <template lwc:elseif={isError}>
+            <div class="aaa-card">
+                <div class="aaa-error" role="alert">{loadError}</div>
+                <button class="aaa-btn aaa-btn-soft" onclick={handleNewRequest}>Back to the roadside form</button>
+            </div>
+        </template>
+
+        <!-- ===================== FORM ===================== -->
+        <template lwc:elseif={isForm}>
+            <article class="aaa-card form" aria-labelledby="aaa-rr-title">
+                <h1 id="aaa-rr-title" class="aaa-card-title title">Get roadside help</h1>
+                <p class="aaa-muted">Tell us what happened and where you are. We'll send someone to you.</p>
+
+                <template lwc:if={isBlocked}>
+                    <div class="aaa-error banner" role="alert">
+                        An Active membership is needed to request roadside help. Your membership is
+                        {membershipStatusText}.
+                        <a class="renew" href={renewLink} target="_blank" rel="noopener">Renew now</a>
+                    </div>
+                </template>
+
+                <!-- Entitlements -->
+                <div class="entitlements" aria-live="polite">
+                    <p class="calls"><strong>{callsRemaining} of {callsAllowed}</strong> service calls left this membership year</p>
+                    <template lwc:if={noCallsLeft}>
+                        <div class="aaa-warning note" role="alert">
+                            You have no free service calls left this year. Charges will apply to this request.
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Service type -->
+                <fieldset class="section">
+                    <legend class="label">Service type <abbr class="req" title="required">*</abbr></legend>
+                    <div class={serviceGroupClass} role="radiogroup" aria-label="Service type" aria-required="true">
+                        <template for:each={services} for:item="s">
+                            <button key={s.key} type="button" class={s.cls} role="radio" aria-checked={s.checked}
+                                tabindex={s.tabIndex} data-key={s.key} disabled={isBlocked}
+                                onclick={handleServiceSelect} onkeydown={handleServiceKey}>
+                                <lightning-icon icon-name={s.icon} size="small" alternative-text=""></lightning-icon>
+                                <span>{s.label}</span>
+                            </button>
+                        </template>
+                    </div>
+                    <template lwc:if={serviceError}>
+                        <p class="field-error" role="alert">{serviceError}</p>
+                    </template>
+                    <template lwc:if={isTow}>
+                        <div class="aaa-success note">✓ {towText}</div>
+                    </template>
+                    <template lwc:if={isFuel}>
+                        <div class={fuelClass}>{fuelText}</div>
+                    </template>
+                </fieldset>
+
+                <!-- Vehicle -->
+                <div class="section">
+                    <lightning-radio-group name="vehicle" label="Vehicle" options={vehicleOptions}
+                        value={vehicleChoice} required disabled={isBlocked} data-field="vehicle"
+                        onchange={handleVehicleChoice}></lightning-radio-group>
+                    <template lwc:if={vehicleError}>
+                        <p class="field-error" role="alert">{vehicleError}</p>
+                    </template>
+                    <template lwc:if={isNewVehicle}>
+                        <div class="new-vehicle">
+                            <lightning-input label="Year" data-field="year" value={newVehicle.year} required
+                                max-length="4" pattern="(19|20)[0-9]{2}" placeholder="2021"
+                                message-when-pattern-mismatch="Enter a 4-digit year, for example 2021."
+                                disabled={isBlocked} onchange={handleNewVehicleField}></lightning-input>
+                            <lightning-input label="Make" data-field="make" value={newVehicle.make} required
+                                max-length="40" placeholder="Toyota" disabled={isBlocked}
+                                onchange={handleNewVehicleField}></lightning-input>
+                            <lightning-input label="Model" data-field="model" value={newVehicle.model} required
+                                max-length="40" placeholder="RAV4" disabled={isBlocked}
+                                onchange={handleNewVehicleField}></lightning-input>
+                            <lightning-input label="Colour" data-field="colour" value={newVehicle.colour} required
+                                max-length="30" placeholder="Blue" disabled={isBlocked}
+                                onchange={handleNewVehicleField}></lightning-input>
+                            <lightning-input label="Licence plate" data-field="plate" value={newVehicle.plate} required
+                                max-length="15" placeholder="7KDL294" disabled={isBlocked}
+                                onchange={handleNewVehicleField}></lightning-input>
+                        </div>
+                        <p class="aaa-muted">We'll save this vehicle to your profile for next time.</p>
+                    </template>
+                </div>
+
+                <!-- Location -->
+                <div class="section">
+                    <button type="button" class="aaa-btn aaa-btn-soft locate" disabled={isBlocked}
+                        onclick={handleUseLocation}>
+                        <lightning-icon icon-name="utility:location" size="x-small" alternative-text=""></lightning-icon>
+                        <span>{locateLabel}</span>
+                    </button>
+                    <lightning-textarea label="Location" data-field="location" value={locationText} required
+                        max-length="255" placeholder="Street address, highway exit or landmark"
+                        message-when-value-missing="Tell us where you are."
+                        disabled={isBlocked} onchange={handleLocationText}></lightning-textarea>
+                    <template lwc:if={locationNote}>
+                        <p class="aaa-muted">{locationNote}</p>
+                    </template>
+                </div>
+
+                <!-- Contact phone -->
+                <div class="section">
+                    <lightning-input type="tel" label="Contact phone" data-field="contactPhone" value={contactPhone}
+                        required max-length="25" message-when-value-missing="Enter a contact phone number."
+                        disabled={isBlocked} onchange={handlePhone}></lightning-input>
+                </div>
+
+                <template lwc:if={formError}>
+                    <div class="aaa-error" role="alert">{formError}</div>
+                </template>
+
+                <button class="aaa-btn aaa-btn-primary aaa-btn-block submit" disabled={submitDisabled}
+                    onclick={handleSubmit}>
+                    <template lwc:if={submitting}>
+                        <lightning-spinner alternative-text="Sending" size="small" variant="inverse"></lightning-spinner>
+                    </template>
+                    Request help
+                </button>
+            </article>
+        </template>
+
+        <!-- ===================== CONFIRMATION ===================== -->
+        <template lwc:elseif={isConfirmation}>
+            <article class="aaa-card confirm" aria-labelledby="aaa-rr-confirm">
+                <div class="aaa-success confirm-banner" role="status">
+                    <h1 id="aaa-rr-confirm" class="confirm-title">Help is on the way.</h1>
+                    <p>Request <strong>{confirmation.requestNumber}</strong></p>
+                </div>
+                <dl class="details">
+                    <dt>Status</dt>
+                    <dd><c-aaa-status-pill status={confirmation.status}></c-aaa-status-pill></dd>
+                    <dt>Service</dt>
+                    <dd>{confirmation.serviceType}</dd>
+                    <dt>Vehicle</dt>
+                    <dd>{confirmation.vehicle}</dd>
+                </dl>
+                <template lwc:if={confirmation.chargesApply}>
+                    <div class="aaa-warning note">Charges will apply to this request.</div>
+                </template>
+                <div class="actions">
+                    <button class="aaa-btn aaa-btn-primary" onclick={handleTrack}>Track request</button>
+                    <button class="aaa-btn aaa-btn-soft" onclick={handleHome}>Back to home</button>
+                </div>
+            </article>
+        </template>
+
+        <!-- ===================== TRACKER ===================== -->
+        <template lwc:elseif={isTracker}>
+            <article class="aaa-card tracker" aria-labelledby="aaa-rr-track">
+                <div class="aaa-card-head">
+                    <h1 id="aaa-rr-track" class="aaa-card-title">{request.requestNumber} · {request.serviceType}</h1>
+                    <c-aaa-status-pill status={request.status}></c-aaa-status-pill>
+                </div>
+                <div class="bar" role="progressbar" aria-label="Request progress" aria-valuemin="0"
+                    aria-valuemax="4" aria-valuenow={trackerStep} aria-valuetext={request.status}>
+                    <template for:each={trackerSteps} for:item="s">
+                        <div key={s.key} class={s.cls} aria-current={s.current}>
+                            <span class="seg"></span>
+                            <span class="step-label">{s.label}</span>
+                        </div>
+                    </template>
+                </div>
+                <template lwc:if={showTechnician}>
+                    <p class="tech">
+                        <lightning-icon icon-name="utility:truck" size="x-small" alternative-text=""></lightning-icon>
+                        <span>
+                            Technician <strong>{request.technician}</strong>
+                            <template lwc:if={hasEta}> · arriving in about <strong>{request.etaMinutes} min</strong></template>
+                        </span>
+                    </p>
+                </template>
+                <dl class="details">
+                    <dt>Service</dt>
+                    <dd>{request.serviceType}</dd>
+                    <dt>Vehicle</dt>
+                    <dd>{request.vehicleDescription}</dd>
+                    <dt>Location</dt>
+                    <dd>{request.location}</dd>
+                    <dt>Contact phone</dt>
+                    <dd>{request.phone}</dd>
+                </dl>
+                <div class="actions">
+                    <button class="aaa-btn aaa-btn-soft" onclick={handleRefresh} disabled={refreshing}>{refreshLabel}</button>
+                    <button class="aaa-btn aaa-btn-soft" onclick={handleHome}>Back to home</button>
+                    <button class="aaa-link" onclick={handleNewRequest}>Request more help</button>
+                </div>
+            </article>
+        </template>
+    </div>
+</template>

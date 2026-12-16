@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AAA_Roadside_Portal_Required</fullName>
+    <active>true</active>
+    <description>Backup check for portal roadside requests (HFS1-223 AC14). Apex validates first and returns field-level errors.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    RecordType.DeveloperName = &quot;Roadside_Assistance&quot;,
+    ISPICKVAL(AAA_Submitted_Via__c, &quot;Portal&quot;),
+    OR(
+        ISPICKVAL(AAA_Service_Type__c, &quot;&quot;),
+        ISBLANK(AAA_Location_Address__c),
+        ISBLANK(AAA_Contact_Phone__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Service type, location and contact phone are required for a roadside request.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,59 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "5487cd6e-1bce-45af-85f1-b037458d3ab1",
+  "label" : "My Requests",
+  "regions" : [ {
+    "id" : "a7f5d643-5843-43fa-ae22-dedc646c6131",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "home",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "e788c86a-292a-4ffd-a0fe-8599ed520cf1",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style='max-width:960px;margin:40px auto;padding:32px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(16,36,80,.08);font-family:Segoe UI,Arial,sans-serif'><p style='font-size:13px;letter-spacing:2px;color:#e31837;font-weight:600'>COMING NEXT · HFS1-223</p><h2 style='font-size:28px;margin:8px 0;color:#0b3a7e'>My requests</h2><p style='font-size:16px;color:#566178'>Track every roadside and insurance request in one place.</p></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "2b5244d3-4213-44e9-a217-95fe779b3e52",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8577b077-8b67-400f-b103-afbe207d5cd9",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e5e95ad1-5940-47a1-ba15-cbd4cc438d17",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "My Requests"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "76b75363-916c-4e05-a870-00b95400b0ec",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "404f5e38-3a4f-40d0-ad37-1aa80ad18495",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-my-requests"
+}

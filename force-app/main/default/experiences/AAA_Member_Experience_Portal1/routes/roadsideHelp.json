@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "8d27b77f-6b42-4946-a67c-b55c4ca6a2d5",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "Roadside_Help",
+  "id" : "42a7e282-a449-4c8a-91cf-eceb3013c1e6",
+  "label" : "Roadside Help",
+  "pageAccess" : "RequiresLogin",
+  "routeType" : "custom-roadside-help",
+  "type" : "route",
+  "urlPrefix" : "roadside-help"
+}

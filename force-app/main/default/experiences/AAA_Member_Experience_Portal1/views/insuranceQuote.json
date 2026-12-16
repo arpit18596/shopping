@@ -1,0 +1,59 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "f54e967e-69b0-4f9e-8a5d-846d211c7823",
+  "label" : "Insurance Quote",
+  "regions" : [ {
+    "id" : "cac1b48f-79cd-4931-8df4-bde6a21c0fb8",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "insurance",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "9bbbf936-4cd8-4f2a-877e-f7c24371e19e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style='max-width:960px;margin:40px auto;padding:32px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(16,36,80,.08);font-family:Segoe UI,Arial,sans-serif'><p style='font-size:13px;letter-spacing:2px;color:#e31837;font-weight:600'>COMING NEXT · HFS1-224</p><h2 style='font-size:28px;margin:8px 0;color:#0b3a7e'>Car insurance quote</h2><p style='font-size:16px;color:#566178'>Get a car insurance quote using your saved vehicles. This page is being built by AI from the Jira story.</p></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "b5a81421-ed10-4232-91e4-bf64bc6b1d8a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9b3e2395-43aa-43d3-b6a1-36963ff8c540",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "89f69c1c-767b-47bf-ab24-fd1b638eaa44",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Insurance Quote"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "c9e34d77-fbad-4562-82a6-39ee295d7657",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6177cf58-1c76-447d-be59-ad45d7170cec",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-insurance-quote"
+}

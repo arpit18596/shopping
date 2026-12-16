@@ -1,0 +1,59 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "a218dc66-0c2b-40a0-8965-96fa8dfebb89",
+  "label" : "Discounts",
+  "regions" : [ {
+    "id" : "37b6b1c6-5e47-455b-bcef-7f2ca2ff8bd5",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "discounts",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "f586ba9b-cd96-4a94-86da-1ecb73ee2855",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style='max-width:960px;margin:40px auto;padding:32px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(16,36,80,.08);font-family:Segoe UI,Arial,sans-serif'><p style='font-size:13px;letter-spacing:2px;color:#e31837;font-weight:600'>COMING NEXT · Backlog</p><h2 style='font-size:28px;margin:8px 0;color:#0b3a7e'>Member discounts</h2><p style='font-size:16px;color:#566178'>Partner discounts near you.</p></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "02c87dc8-3d62-43ba-9eea-a983d1a47ee5",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d6fa20e3-71d5-4b41-af82-4e674fe23415",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9fda7509-5ce7-452e-a76d-7cb14496096a",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Discounts"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "60f14a2a-331c-4327-bc12-18529deaf8b4",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ec84db48-aa09-4184-8a99-c82ba8a0d2b1",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-discounts"
+}

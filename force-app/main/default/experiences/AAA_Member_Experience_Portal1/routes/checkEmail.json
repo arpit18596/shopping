@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "288959ba-7466-4c71-b4b8-a5cb201aa0b4",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "Check_Email",
+  "id" : "6c117e64-b2d3-4331-a155-096602c69047",
+  "label" : "Check Email",
+  "pageAccess" : "Public",
+  "routeType" : "custom-check-email",
+  "type" : "route",
+  "urlPrefix" : "check-email"
+}

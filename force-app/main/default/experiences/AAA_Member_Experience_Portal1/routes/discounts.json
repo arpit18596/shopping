@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "a218dc66-0c2b-40a0-8965-96fa8dfebb89",
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "configurationTags" : [ ],
+  "devName" : "Discounts",
+  "id" : "4ffd4444-bfbe-48fc-a637-66d7cc48ade9",
+  "label" : "Discounts",
+  "pageAccess" : "RequiresLogin",
+  "routeType" : "custom-discounts",
+  "type" : "route",
+  "urlPrefix" : "discounts"
+}

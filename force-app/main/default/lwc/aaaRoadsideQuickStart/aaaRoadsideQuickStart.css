@@ -1,0 +1,16 @@
+@import 'c/aaaPortalStyles';
+.wrap { border: 2px solid var(--aaa-color-brand-red); display: flex; flex-direction: column; gap: 0.75rem; height: 100%; box-sizing: border-box; }
+.head { margin-bottom: 0.25rem; }
+.cta {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--aaa-color-brand-red); color: #FFFFFF; border: 0; border-radius: 8px;
+    padding: 1rem 1.25rem; font-size: 1rem; font-weight: 700; text-align: left; cursor: pointer; font-family: inherit;
+}
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+.tile {
+    display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+    background: #F7F8FB; border: 1px solid var(--aaa-color-border); border-radius: 8px;
+    padding: 0.75rem 0.25rem; font-size: 0.75rem; cursor: pointer; font-family: inherit; color: var(--aaa-color-text);
+}
+.tile-active { border-color: var(--aaa-color-brand-red); background: #FFF0F2; color: var(--aaa-color-brand-red); }
+.covered { padding: 0.5rem 0.75rem; }

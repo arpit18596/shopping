@@ -1,0 +1,57 @@
+{
+  "appPageId" : "6dce7630-3e8f-42b9-a98a-826743be2616",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "fad3eb1c-761c-4183-896c-ab6538a4ffb9",
+  "label" : "My Card",
+  "regions" : [ {
+    "id" : "8cb34609-fdbf-4a6b-bcf3-711589d7b980",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "activeItem" : "card",
+        "subtitle" : "AAA Member Experience Portal",
+        "title" : "Member Portal"
+      },
+      "componentName" : "c:aaaSiteHeader",
+      "id" : "f9097c50-2347-4189-a1b5-c6f323d11405",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:aaaMyCard",
+      "id" : "f0e2dac9-0ba8-4e41-9201-0eb6d3d36ffe",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a87fe857-77bc-48b2-8912-ddbe4c2a43c7",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ddfaa091-51b3-4c58-9c91-77b03a5ebaaf",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "My Card"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "daa0d690-ae0a-407b-bd65-6a5c212f14b0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b0b7c1d8-aae9-41df-9556-540790d885be",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-my-card"
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AAA_Vehicle__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The member vehicle chosen or added on the roadside request.</description>
+    <externalId>false</externalId>
+    <label>Vehicle</label>
+    <referenceTo>AAA_Vehicle__c</referenceTo>
+    <relationshipLabel>Roadside Requests</relationshipLabel>
+    <relationshipName>AAA_Roadside_Requests</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

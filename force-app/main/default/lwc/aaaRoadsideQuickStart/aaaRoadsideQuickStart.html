@@ -1,0 +1,29 @@
+<template>
+    <article class="aaa-card wrap" aria-labelledby="aaa-rs-title">
+        <h2 id="aaa-rs-title" class="aaa-card-title head">Need roadside help?</h2>
+        <button class="cta" onclick={handleGetHelp}>
+            <lightning-icon icon-name="utility:alert" size="small" variant="inverse" alternative-text=""></lightning-icon>
+            <span>Get help now — we'll send someone to you</span>
+        </button>
+        <div class="tiles" role="group" aria-label="Service type">
+            <template for:each={services} for:item="s">
+                <button key={s.key} class={s.cls} data-key={s.key} aria-pressed={s.pressed} onclick={handleSelect}>
+                    <lightning-icon icon-name={s.icon} size="small" alternative-text=""></lightning-icon>
+                    <span>{s.label}</span>
+                </button>
+            </template>
+        </div>
+        <lightning-input label="Vehicle" placeholder="e.g. 2021 Toyota RAV4 · Blue · 7KDL294" value={vehicle}
+            onchange={handleVehicle}></lightning-input>
+        <lightning-input label="Location" placeholder="Use my current location or enter an address" value={location}
+            onchange={handleLocation}></lightning-input>
+        <template lwc:if={isActive}>
+            <div class="aaa-success covered">✓ {coverageText}</div>
+            <p class="aaa-muted">{callsText}</p>
+        </template>
+        <template lwc:else>
+            <div class="aaa-error covered">Your membership has expired. Renew to use your free service calls.</div>
+        </template>
+        <button class="aaa-btn aaa-btn-primary aaa-btn-block" onclick={handleRequest}>Request help</button>
+    </article>
+</template>
